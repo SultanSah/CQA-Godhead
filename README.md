@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Version](https://img.shields.io/badge/version-0.1.0--alpha-orange.svg)]()
 
-> Developed and Open-Sourced by **CERULEON QUANTUM ASTRAL FOUNDATION**.
+> Developed and Open-Sourced by **Taixu Chaos Limited(太虛渾沌研究院有限公司)**.
 
 ## 📖 Abstract
 Traditional AI fine-tuning is labor-intensive and expensive. **CQA-Godhead** is a T0-level autonomous evolution engine. It treats Large Language Models (LLMs) not just as chat interfaces, but as a global compute pool for **Intelligence Arbitrage**. 
