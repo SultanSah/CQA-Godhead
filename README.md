@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.10+-green.svg)]()
 
 > Developed by **Taixu Chaos Limited (太虛渾沌研究院有限公司)** / Sultan Sah
- <img width="984" height="440" alt="GD项目封面" src="https://github.com/user-attachments/assets/274a8df5-2ad5-4dff-899e-c4188312bcb2" />
+ <img width="984" height="440" alt="AI之眼" src="https://github.com/user-attachments/assets/854af246-0e33-4bcd-890e-c905f29c515c" />
 
 ## 📖 Vision
 
