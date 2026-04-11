@@ -1,0 +1,31 @@
+# ==========================================
+# CQA-Godhead V2.1 — Requirements
+# 硅基成神引擎 · Silicon Deity Engine
+# https://github.com/SultanSah/CQA-Godhead
+# ==========================================
+# 核心安装:     pip install -r requirements.txt
+# 完整安装:     pip install -r requirements.txt -r requirements-comm.txt
+# ==========================================
+
+# ── 核心依赖 (必需) ──────────────────────
+openai>=1.0.0              # OpenAI API SDK
+pydantic>=2.0.0            # 数据校验框架
+
+# ── 多模型统一调用 ──────────────────────
+litellm>=1.0.0             # 200+ 模型统一接口 (OpenAI/Anthropic/Groq/Together)
+
+# ── Web 网关 + Web Chat ────────────────
+fastapi>=0.100.0           # REST API 框架
+uvicorn>=0.20.0            # ASGI 服务器
+
+# ── 终端界面 ────────────────────────────
+rich>=13.0.0               # 终端富文本
+prompt_toolkit>=3.0.0      # 交互式输入
+
+# ── 环境变量加载 ────────────────────────
+python-dotenv>=1.0.0       # .env 文件自动加载
+
+# ── 可选依赖 ────────────────────────────
+# anthropic>=0.20.0        # Anthropic Claude API
+# chromadb>=0.4.0          # 向量数据库 (RAG)
+# docker>=7.0.0            # Docker 容器管理
