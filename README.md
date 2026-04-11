@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.10+-green.svg)]()
 
 > Developed by **Taixu Chaos Limited (太虛渾沌研究院有限公司)** / Sultan Sah
-<img width="1408" height="768" alt="Gemini_Generated_Image_f8fpvmf8fpvmf8fp" src="https://github.com/user-attachments/assets/b67a30b6-9a2d-43de-a813-f173ee411162" />
+![02bd272e-a964-4622-81e8-5ee20916c8a9](https://github.com/user-attachments/assets/ee94d426-2897-4e89-bba0-a1648106a142)
 
 ## 📖 Vision
 
