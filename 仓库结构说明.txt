@@ -1,0 +1,103 @@
+================================================================================
+             CQA-Godhead V2.1 — 仓库结构说明
+             Repository Structure Guide
+================================================================================
+
+  版本:   2.1.0-alpha
+  仓库:   https://github.com/SultanSah/CQA-Godhead
+  更新:   2026-04-12
+
+================================================================================
+  完整目录树
+================================================================================
+
+CQA-Godhead/
+│
+├── main.py                      主入口 (菜单/CLI/网关/自检/合成)
+├── run.py                       快捷启动脚本
+│
+├── core/                        【内丹】核心引擎层
+│   ├── __init__.py              模块导出 + 版本
+│   ├── config.py                统一配置中心 (.env)
+│   ├── router.py                经济学路由器 (ROI 选模)
+│   ├── synthesizer.py           对抗合成引擎 (Actor-Critic)
+│   ├── evolver.py               自进化引擎 (FIX/DERIVED/CAPTURED)
+│   ├── multi_agent.py           多智能体编排 (聘用/协作)
+│   └── distributed_trainer.py   分布式训练 (蒸馏/并行)
+│
+├── memory/                      【识海】认知存储层
+│   ├── __init__.py
+│   ├── vault.py                 认知金库 (SFT + KB 双轨)
+│   └── vector_store.py          向量检索 (ChromaDB/Mock)
+│
+├── skills/                      【藏经阁】技能管理层
+│   ├── __init__.py
+│   ├── registry.py              技能注册/发现/执行
+│   ├── skill_meta.py            SKILL.md 元数据标准
+│   ├── quality_monitor.py       质量监控 + 级联告警
+│   └── built_in/                内置技能库
+│       ├── __init__.py          批量注册
+│       ├── finance.py           NPV / IRR 金融计算
+│       ├── web_search.py        Wikipedia + URL 抓取
+│       └── code_sandbox.py      安全代码沙盒
+│
+├── interfaces/                  【外域】接口层
+│   ├── __init__.py
+│   ├── cli.py                   交互式 CLI
+│   ├── gateway.py               FastAPI REST 网关
+│   └── agent_sdk.py             GodheadSDK 通用接入
+│
+├── docs/                        文档
+│   ├── architecture.md          系统架构概览
+│   ├── skill_protocol.md        技能协议标准
+│   └── agent_integration.md     智能体接入指南
+│
+├── output/                      运行时输出
+│   ├── sft_datasets/            SFT 数据集 (.jsonl)
+│   ├── knowledge_base/          知识库 (.md)
+│   └── skill_versions/          进化版本日志
+│
+├── requirements.txt             Python 依赖
+├── .env.example                 环境变量模板
+├── .gitignore                   Git 忽略规则
+├── .gitattributes               换行符配置
+├── LICENSE                      Apache 2.0
+├── README.md                    项目首页
+├── Dockerfile                   Docker 镜像
+├── docker-compose.yml           Docker 编排
+├── 使用说明书.txt               用户手册
+├── 仓库结构说明.txt             本文件
+└── CQA-Godhead项目白皮书.txt    技术白皮书
+
+================================================================================
+  各层职责
+================================================================================
+
+  core/ (7文件) — 五大支柱引擎
+    config           统一配置，.env 加载，GodheadSettings 单例
+    router           6模型算力池，ROI选模，预算熔断
+    synthesizer      Generator-Critic 博弈，Mock/Real 双模式
+    evolver          三模态进化，版本 DAG，安全守卫
+    multi_agent      8角色，角色-模型匹配矩阵，4共识策略
+    distributed_trainer  5训练模式，7模态感知，知识蒸馏
+
+  memory/ (3文件) — 认知存储
+    vault            SFT JSONL + Markdown 双轨，SHA-256 去重
+    vector_store     ChromaDB 集成 + Mock 降级
+
+  skills/ (7文件) — 技能管理
+    registry         动态注册，OpenAI schema 导出
+    skill_meta       SKILL.md 标准，跨Agent兼容
+    quality_monitor  工具指标，降级检测，级联触发
+    built_in/        NPV/IRR/搜索/抓取/沙盒
+
+  interfaces/ (4文件) — 外部接口
+    cli              斜杠命令交互
+    gateway          8个REST端点 + Swagger
+    agent_sdk        全功能SDK (synthesize/collaborate/train等)
+
+  文件总计: 40 个
+
+================================================================================
+  END OF DOCUMENT
+================================================================================

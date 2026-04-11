@@ -1,0 +1,33 @@
+# ==========================================
+# CQA-Godhead V2.0 — Docker Compose
+# ==========================================
+
+services:
+
+  # ── 神格引擎后端 ──────────────────────────
+  godhead-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: godhead-engine
+    env_file: .env
+    ports:
+      - "${GODHEAD_GATEWAY_PORT:-8000}:8000"
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2.0"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

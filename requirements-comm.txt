@@ -1,0 +1,11 @@
+# ==========================================
+# CQA-Godhead V2.1 — 通信工具依赖
+# 如需使用 Telegram/Discord Bot，请安装此文件
+# 安装: pip install -r requirements-comm.txt
+# ==========================================
+
+# ── Telegram Bot ────────────────────────
+python-telegram-bot>=20.0  # Telegram Bot API
+
+# ── Discord Bot ─────────────────────────
+discord.py>=2.3.0          # Discord Bot API
