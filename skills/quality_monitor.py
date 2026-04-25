@@ -4,7 +4,7 @@
 多层质量追踪：技能级别 + 工具级别 + 代码执行级别。
 当任何组件降级时自动触发级联进化。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah.
 """
 

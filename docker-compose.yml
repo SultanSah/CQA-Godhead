@@ -1,23 +1,25 @@
 # ==========================================
-# CQA-Godhead V2.0 — Docker Compose
+# CQA-Godhead V4.0 - Full Stack Compose
 # ==========================================
 
 services:
-
-  # ── 神格引擎后端 ──────────────────────────
-  godhead-engine:
+  cqa-godhead:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: godhead-engine
+    container_name: cqa-godhead
     env_file: .env
+    command: ["python", "main.py", "--stack"]
     ports:
       - "${GODHEAD_GATEWAY_PORT:-8000}:8000"
+      - "${GODHEAD_WEB_PORT:-8080}:8080"
+      - "${WEBHOOK_PORT:-8644}:8644"
     volumes:
       - ./output:/app/output
+      - ./data:/app/data
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" ]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/health')"]
       interval: 30s
       timeout: 10s
       retries: 3

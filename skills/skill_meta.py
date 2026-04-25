@@ -3,7 +3,7 @@
 
 定义技能的标准元数据格式，兼容 SKILL.md 标准 (CLI-Anything 协议)。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah.
 """
 

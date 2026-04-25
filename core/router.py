@@ -1,10 +1,10 @@
 """
-🌌 CQA-Godhead — 多维经济学路由调度器 V2.0 (Economic Router)
+🌌 CQA-Godhead — 多维经济学路由调度器 V4.0 (Economic Router)
 
 核心职责：根据任务复杂度和预算，动态匹配 ROI 最高的大模型 API。
 支持实时 Token 计费追踪和预算熔断。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 
@@ -91,7 +91,7 @@ class BudgetTracker:
 
 class EconomicRouter:
     """
-    多维经济学路由调度器 V2.0
+    多维经济学路由调度器 V4.0
 
     升级特性 (相比 V1.0):
     - 实时预算追踪与熔断
@@ -156,7 +156,7 @@ class EconomicRouter:
     def _evaluate_task_complexity(self, task_description: str) -> float:
         """
         评估任务的信息熵与逻辑复杂度
-        V2.0: 中英双语关键词 + 长度衰减
+        V4.0: 中英双语关键词 + 长度衰减
         """
         complexity = 5.0
 
@@ -181,7 +181,7 @@ class EconomicRouter:
                        estimated_tokens: int = 2000) -> float:
         """
         ROI = Utility / Cost
-        V2.0: 效用衰减惩罚 + 预算感知
+        V4.0: 效用衰减惩罚 + 预算感知
         """
         estimated_cost = (estimated_tokens / 1000) * (
             model.input_cost_per_1k + model.output_cost_per_1k
@@ -244,7 +244,7 @@ class EconomicRouter:
 
             roi = self._calculate_roi(profile, complexity)
 
-            # V2.1: 预算衰减惩罚 — 预算越紧缩，越偏好低成本模型
+            # V4.0: 预算衰减惩罚 — 预算越紧缩，越偏好低成本模型
             budget_ratio = effective_budget / self.budget.total_budget_usd if self.budget.total_budget_usd > 0 else 1.0
             if budget_ratio < 0.2:
                 roi *= (0.3 if profile.model_type == ModelType.REASONING else 1.5)

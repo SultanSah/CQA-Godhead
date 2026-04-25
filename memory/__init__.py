@@ -1,9 +1,9 @@
 """
-🌌 CQA-Godhead Memory Layer (识海层)
+CQA-Godhead memory layer.
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah.
 """
 
-__version__ = "2.0.0-alpha"
+__version__ = "4.0.0"
 
 from .vault import CognitiveVault
 

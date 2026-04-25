@@ -1,8 +1,8 @@
 # ==========================================
-# CQA-Godhead — .gitignore
+# CQA-Godhead - Git Ignore Rules
 # ==========================================
 
-# Python
+# Python caches and build output
 __pycache__/
 *.py[cod]
 *$py.class
@@ -12,7 +12,7 @@ dist/
 build/
 *.egg
 
-# Virtual Environments
+# Virtual environments
 venv/
 .venv/
 venv_godhead/
@@ -25,34 +25,63 @@ env/
 *.swo
 *~
 
-# Environment
+# Environment and secrets
 .env
 .env.local
 .env.production
+.envrc
 
-# Output & Runtime
-output/
-test_output/
-test_output_tmp/
-*.log
+# Local runtime state
+data/*
+!data/README.md
+!data/.gitkeep
 
-# Testing
+# Generated output
+output/*
+!output/README.md
+!output/knowledge_base/
+!output/knowledge_base/.gitkeep
+!output/sft_datasets/
+!output/sft_datasets/.gitkeep
+!output/skill_versions/
+!output/skill_versions/.gitkeep
+!output/evolution_memory/
+!output/evolution_memory/.gitkeep
+!output/learning_memory/
+!output/learning_memory/.gitkeep
+output/runtime_logs/
+
+# Local databases and locks
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.lock
+
+# Testing and analysis
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.playwright-mcp/
 htmlcov/
 .coverage
 coverage.xml
+test_output/
+test_output_tmp/
+
+# Logs
+*.log
 
 # OS
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Docker
+# Docker overrides
 docker-compose.override.yml
 
-# Node (water-mirror-ui)
+# Node
 node_modules/
 .next/
 out/

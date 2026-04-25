@@ -1,44 +1,80 @@
-# CQA-Godhead V2.0 — Architecture Overview
+# CQA-Godhead V4.0 Architecture Overview
 
-## 系统架构
+## Summary
 
+The current project is a merged local-first runtime that combines CQA-Godhead's autonomous orchestration model with the embedded `hermes-agent` execution and messaging stack.
+
+The implementation target is governed autonomy:
+
+- autonomous task decomposition
+- tool orchestration
+- session and knowledge persistence
+- embedded messaging gateway
+- web-based deployment activation
+
+It is not implemented as an unbounded self-modifying system.
+
+## Runtime Layers
+
+```text
+main.py
+  -> Web Console (interfaces/web_chat.py)
+  -> REST Gateway (interfaces/gateway.py)
+  -> Platform Gateway (interfaces/platform_gateway.py)
+
+core/
+  -> config.py
+  -> consciousness.py
+  -> router.py
+  -> synthesizer.py
+  -> multi_agent.py
+  -> distributed_trainer.py
+  -> tool_orchestrator.py
+  -> session_manager.py
+  -> runtime_bootstrap.py
+  -> deployment_activation.py
+
+hermes_bridge/
+  -> agent_runner.py
+  -> tool_bridge.py
+  -> gateway_bridge.py
+  -> session_bridge.py
+
+memory/
+  -> vault.py
+  -> vector_store.py
+
+vendor/hermes-agent/
+  -> embedded Hermes runtime, tools, gateway, plugins, skills
 ```
-☤ 神格引擎 (Silicon Deity Engine)
-│
-├── Core Layer (核心引擎层)
-│   ├── EconomicRouter    — ROI 驱动的多模型调度
-│   ├── AdversarialSynthesizer — Actor-Critic 对抗合成
-│   └── SkillEvolver      — 三模态自进化 (FIX/DERIVED/CAPTURED)
-│
-├── Memory Layer (识海存储层)
-│   ├── CognitiveVault    — SFT JSONL + Markdown 双轨落库
-│   └── VectorStore       — ChromaDB 向量检索 (RAG)
-│
-├── Skills Layer (技能管理层)
-│   ├── SkillRegistry     — 注册/发现/执行/版本 DAG
-│   ├── QualityMonitor    — 多层质量监控 + 级联告警
-│   └── Built-in Skills   — 金融/搜索/沙盒
-│
-└── Interface Layer (外域接口层)
-    ├── CLI               — 交互式终端
-    ├── FastAPI Gateway    — REST API
-    └── GodheadSDK        — 通用智能体接入
-```
 
-## 数据流
+## Key Runtime Paths
 
-1. **任务输入** → EconomicRouter (评估复杂度 → 选择最优模型)
-2. **对抗合成** → AdversarialSynthesizer (Generator ↔ Critic 博弈循环)
-3. **认知沉淀** → CognitiveVault (SFT 数据集 + 知识库)
-4. **自我进化** → SkillEvolver (执行后分析 → 进化提案 → 版本 DAG)
-5. **质量守护** → QualityMonitor (降级检测 → 级联修复)
+- Project root: `<project-root>/`
+- Embedded Hermes root: `<project-root>/vendor/hermes-agent/`
+- Hermes home: `<project-root>/data/hermes_home/`
+- Runtime logs: `<project-root>/output/runtime_logs/`
 
-## 设计原则
+## Service Endpoints
 
-| 原则 | 描述 |
-|---|---|
-| **经济学优先** | 每次 API 调用都经过 ROI 评估 |
-| **对抗性提纯** | 多轮博弈消除幻觉 |
-| **持续进化** | 技能是"活的实体"，自动修复和增强 |
-| **安全守卫** | 反循环、深度限制、危险代码扫描 |
-| **优雅降级** | 缺少依赖时自动降级，不崩溃 |
+- Web Console: `http://127.0.0.1:8080/`
+- REST Gateway: `http://127.0.0.1:8000/`
+- Platform Gateway: `http://127.0.0.1:8644/health`
+- Local webhook route: `http://127.0.0.1:8644/webhooks/cqa`
+
+## Activation Model
+
+The intended production path is:
+
+1. Install dependencies.
+2. Start the full stack with `python main.py --stack`.
+3. Open the web console.
+4. Enter real provider and platform credentials in the deployment activation panel.
+5. Let the runtime write updated values into the local `.env` files and refresh the in-process SDK.
+
+## Deployment Notes
+
+- The repository can run without real secrets in Mock mode.
+- Real third-party platform activation still requires user-supplied tokens.
+- The web console can refresh its own process after activation.
+- Separately started external processes should be restarted after credentials change.

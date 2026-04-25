@@ -1,10 +1,16 @@
 """
-🌌 CQA-Godhead — 认知沉淀金库 V2.0 (Cognitive Vault)
+🌌 CQA-Godhead V4.0 — 认知沉淀金库 V4.0 (Cognitive Vault)
 
 将对抗合成引擎提纯后的高价值数据转化为永久性数字资产。
-V2.0: SHA-256 去重检测 + 统计面板 + 向量检索预留。
+V4.0: 融合 hermes-agent 的 MemoryManager 模式 + 学习记忆 + 进化记忆。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+四轨输出:
+  1. SFT 微调数据集 (JSONL)
+  2. 结构化知识库 (Markdown)
+  3. 学习记忆 (JSON) — 自主学习的知识沉淀
+  4. 进化记忆 (JSON) — 自主进化的决策与结果
+
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 
@@ -20,16 +26,20 @@ logger = logging.getLogger("CQA-Godhead.Vault")
 
 class CognitiveVault:
     """
-    认知沉淀金库 V2.0
+    认知沉淀金库 V4.0
 
-    双轨输出:
+    四轨输出:
     1. SFT 微调数据集 (JSONL) — 可直接喂给开源模型进行权重固化
     2. 结构化知识库 (Markdown) — 适合人类审计与 RAG 检索
+    3. 学习记忆 (JSON) — 自主学习过程中沉淀的知识节点
+    4. 进化记忆 (JSON) — 每次进化的决策、结果、能力变化
 
-    V2.0 升级:
-    - SHA-256 去重检测 (防相同指令重复入库)
-    - 统计面板 (总条数/域分布/质量分布)
-    - 进化记录追踪
+    V4.0 升级:
+    - SHA-256 去重检测
+    - 统计面板
+    - 学习记忆轨道
+    - 进化记忆轨道
+    - 融合 hermes-agent MemoryManager 的多提供者架构
     """
 
     def __init__(self, base_dir: str = "./output"):
@@ -37,6 +47,8 @@ class CognitiveVault:
         self.sft_dir = os.path.join(base_dir, "sft_datasets")
         self.knowledge_dir = os.path.join(base_dir, "knowledge_base")
         self.evolution_dir = os.path.join(base_dir, "skill_versions")
+        self.learning_dir = os.path.join(base_dir, "learning_memory")
+        self.evolution_memory_dir = os.path.join(base_dir, "evolution_memory")
 
         self._hash_registry: set = set()  # 去重指纹集合
         self._stats = {
@@ -44,6 +56,8 @@ class CognitiveVault:
             "total_knowledge_entries": 0,
             "total_rejected": 0,
             "total_duplicates": 0,
+            "total_learning_entries": 0,
+            "total_evolution_entries": 0,
             "domains": {},
         }
 
@@ -51,7 +65,8 @@ class CognitiveVault:
 
     def _initialize_vault(self):
         """初始化物理存储结构"""
-        for d in [self.sft_dir, self.knowledge_dir, self.evolution_dir]:
+        for d in [self.sft_dir, self.knowledge_dir, self.evolution_dir,
+                  self.learning_dir, self.evolution_memory_dir]:
             os.makedirs(d, exist_ok=True)
 
         # 加载已有的指纹 (防重启后重复)
@@ -129,7 +144,7 @@ class CognitiveVault:
                 **metadata,
                 "domain": domain,
                 "timestamp": datetime.now().isoformat(),
-                "engine_version": "CQA-Godhead V2.0",
+                "engine_version": "CQA-Godhead V4.0",
             }
         }
 
@@ -168,7 +183,7 @@ class CognitiveVault:
         md = f"# 认知节点：{task}\n\n"
         md += f"> **生成时间**：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
         md += f"> **所属域**：{domain}\n"
-        md += f"> **引擎版本**：CQA-Godhead V2.0\n\n"
+        md += f"> **引擎版本**：CQA-Godhead V4.0\n\n"
         if extra_metadata:
             md += f"> **元数据**：`{json.dumps(extra_metadata, ensure_ascii=False)}`\n\n"
         md += f"---\n\n## 提纯内容\n\n{content}\n"
@@ -215,6 +230,81 @@ class CognitiveVault:
 
         logger.info("资产固化完成。")
 
+    # ─── V4.0 轨道三: 学习记忆 ─────────────────────────
+
+    def deposit_learning_memory(self, domain: str, content: str,
+                                score_before: float, score_after: float,
+                                metadata: Dict[str, Any] = None) -> str:
+        """
+        存储自主学习记忆。
+
+        Args:
+            domain: 学习领域
+            content: 学习内容摘要
+            score_before: 学习前能力分
+            score_after: 学习后能力分
+            metadata: 附加元数据
+        """
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        file_path = os.path.join(self.learning_dir, f"{domain}_learning.jsonl")
+
+        entry = {
+            "timestamp": datetime.now().isoformat(),
+            "domain": domain,
+            "content": content,
+            "score_before": score_before,
+            "score_after": score_after,
+            "improvement": round(score_after - score_before, 2),
+            "metadata": metadata or {},
+            "engine_version": "CQA-Godhead V4.0",
+        }
+
+        with open(file_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+        self._stats["total_learning_entries"] += 1
+        logger.info(f"📚 学习记忆入库 → {domain} | {score_before:.1f} → {score_after:.1f}")
+        return file_path
+
+    # ─── V4.0 轨道四: 进化记忆 ─────────────────────────
+
+    def deposit_evolution_memory(self, domain: str, action: str,
+                                 decision: Dict[str, Any],
+                                 result: Dict[str, Any],
+                                 score_before: float,
+                                 score_after: float) -> str:
+        """
+        存储自主进化记忆。
+
+        Args:
+            domain: 进化领域
+            action: 进化动作
+            decision: 进化决策详情
+            result: 执行结果
+            score_before: 进化前能力分
+            score_after: 进化后能力分
+        """
+        file_path = os.path.join(self.evolution_memory_dir, f"{domain}_evolution.jsonl")
+
+        entry = {
+            "timestamp": datetime.now().isoformat(),
+            "domain": domain,
+            "action": action,
+            "decision": decision,
+            "result": result,
+            "score_before": score_before,
+            "score_after": score_after,
+            "improvement": round(score_after - score_before, 2),
+            "engine_version": "CQA-Godhead V4.0",
+        }
+
+        with open(file_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+        self._stats["total_evolution_entries"] += 1
+        logger.info(f"🧬 进化记忆入库 → {domain} | {action} | {score_before:.1f} → {score_after:.1f}")
+        return file_path
+
     # ─── 统计面板 ──────────────────────────────────────
 
     def get_stats(self) -> dict:
@@ -222,11 +312,14 @@ class CognitiveVault:
         return {
             "sft_entries": self._stats["total_sft_entries"],
             "knowledge_entries": self._stats["total_knowledge_entries"],
+            "learning_entries": self._stats.get("total_learning_entries", 0),
+            "evolution_entries": self._stats.get("total_evolution_entries", 0),
             "rejected": self._stats["total_rejected"],
             "duplicates_blocked": self._stats["total_duplicates"],
             "unique_fingerprints": len(self._hash_registry),
             "domain_distribution": self._stats["domains"],
             "storage_path": os.path.abspath(self.base_dir),
+            "version": "4.0",
         }
 
 

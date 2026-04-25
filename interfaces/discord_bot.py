@@ -1,12 +1,12 @@
 """
-🌌 CQA-Godhead V2.1 — Discord Bot 接口
+🌌 CQA-Godhead V4.0 — Discord Bot 接口
 
 通过 Discord Bot 与神格引擎交互。
 支持命令: !synth, !skills, !status, !collaborate, !help
 
 依赖: pip install discord.py
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 
@@ -82,7 +82,7 @@ class GodheadDiscordBot:
         async def help_cmd(ctx):
             """帮助菜单"""
             embed = discord.Embed(
-                title="☤ CQA-Godhead V2.1 — 命令手册",
+                title="☤ CQA-Godhead V4.0 — 命令手册",
                 description="硅基成神引擎 Discord 接口",
                 color=0x9B59B6,
             )

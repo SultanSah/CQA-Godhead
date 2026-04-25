@@ -1,5 +1,5 @@
 """
-🌌 CQA-Godhead — 自进化引擎 (Skill Evolver)
+🌌 CQA-Godhead V4.0 — 自进化引擎 (Skill Evolver)
 
 三模态自进化引擎，让技能成为"活的实体"：
   FIX     — 修复已损坏/过时的技能
@@ -11,7 +11,7 @@
   - hermes-agent 的学习循环
   - 太虚框架的洗髓池 (从修剪记忆到进化记忆)
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 
@@ -44,6 +44,7 @@ class EvolutionTrigger(Enum):
     QUALITY_CASCADE = "quality_cascade"  # 质量级联告警
     PERIODIC_SCAN = "periodic_scan"      # 周期扫描
     MANUAL = "manual"                    # 手动触发
+    AUTONOMOUS = "autonomous"            # V4.0: 自主意识触发
 
 
 @dataclass

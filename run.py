@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-CQA-Godhead V2.0 — 快捷启动脚本
+CQA-Godhead V4.0 shortcut launcher.
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 """
 
-import sys
 import os
+import sys
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 if PROJECT_ROOT not in sys.path:
@@ -14,4 +14,5 @@ if PROJECT_ROOT not in sys.path:
 
 if __name__ == "__main__":
     from main import main
+
     main()

@@ -1,133 +1,86 @@
-# CQA-Godhead V2.0 ☤
+# CQA-Godhead
 
-**The Silicon Deity Engine — 硅基成神引擎**
+CQA-Godhead is a local-first autonomous agent runtime that merges the original Godhead orchestration model with an embedded `hermes-agent` execution and messaging stack.
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/version-2.0.0--alpha-orange.svg)]()
-[![Python](https://img.shields.io/badge/python-3.10+-green.svg)]()
+[简体中文说明](README.zh-CN.md)
 
-> Developed by **Taixu Chaos Limited (太虛渾沌研究院有限公司)** / Sultan Sah
- <img width="984" height="440" alt="AI之眼" src="https://github.com/user-attachments/assets/854af246-0e33-4bcd-890e-c905f29c515c" />
+## Highlights
 
-## 📖 Vision
+- Embedded `hermes-agent` runtime under `vendor/hermes-agent`
+- Unified Web console, REST gateway, and messaging gateway
+- Governed autonomy with explicit runtime, budget, and repository boundaries
+- Local deployment activation flow for provider and platform credentials
+- Built-in runtime bootstrap for webhook routing and Hermes home provisioning
 
-**让任何智能体获得神格** — CQA-Godhead 是一个通用的自进化赋能引擎。它能让 OpenClaw、Hermes Agent、nanobot、Claude Code 等任何 AI 智能体接入"神格协议"，获得自主学习、自我改进、无限进化的能力。
+## Repository Layout
 
-Traditional AI agents are powerful but static — they never learn from experience. **Godhead** changes this by providing:
-
-- **Economic Intelligence Arbitrage** — 动态路由到 ROI 最高的模型
-- **Adversarial Self-Purification** — 多轮博弈消除幻觉
-- **Autonomous Self-Evolution** — 技能自修复、自衍生、自捕获
-- **Collective Knowledge Crystallization** — 认知资产永久化
-
-## ⚡ Core Architecture
-
-```
-☤ 神格引擎 (Godhead Engine)
- ├── 经济学路由器 (EconomicRouter)     — ROI 驱动的模型调度
- ├── 对抗合成引擎 (AdversarialSynthesizer) — Actor-Critic 博弈循环
- ├── 自进化引擎 (SkillEvolver)         — FIX / DERIVED / CAPTURED 三模态
- ├── 技能注册表 (SkillRegistry)        — 版本 DAG + SKILL.md 标准
- ├── 质量监控 (QualityMonitor)         — 级联进化触发器
- └── 认知金库 (CognitiveVault)         — SFT JSONL + Markdown 双轨落库
+```text
+core/            Core runtime, autonomy, orchestration, activation
+hermes_bridge/   Hermes integration bridge
+interfaces/      Web, REST, CLI, bots, and SDK entry points
+memory/          Knowledge and persistence helpers
+skills/          Skill registry, hub, and built-in skills
+tests/           Project test suite
+docs/            Technical and user documentation
+vendor/          Vendored third-party code
+data/            Local runtime state scaffold
+output/          Generated runtime output scaffold
+scripts/         Developer utility scripts
 ```
 
-### 🧬 Self-Evolution Engine (核心创新)
+## Quick Start
 
-借鉴 [OpenSpace](https://github.com/HKUDS/OpenSpace) 的自进化框架和 [hermes-agent](https://github.com/SultanSah/hermes-agent) 的学习循环：
-
-| 模态 | 描述 | 触发条件 |
-|---|---|---|
-| **FIX** | 修复损坏/过时的技能 | 执行失败、质量降级 |
-| **DERIVED** | 基于父技能衍生增强版 | 成功执行且可优化 |
-| **CAPTURED** | 从成功中提取全新技能 | 发现可复用工作流模式 |
-
-安全守卫: 反循环防护 · 深度限制 · 危险代码扫描 · 确认门控
-
-## 🚀 Quick Start
-
-### 安装
-
-```bash
-git clone https://github.com/SultanSah/CQA-Godhead.git
+```powershell
 cd CQA-Godhead
 pip install -r requirements.txt
-cp .env.example .env   # 编辑 .env 填入 API Keys
+# Optional: messaging platform support
+pip install -r requirements-comm.txt
+python main.py --stack
 ```
 
-### 运行
+Default local endpoints:
 
-```bash
-# 交互式模式选择
-python main.py
+- Web console: [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
+- REST gateway: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+- Platform gateway health: [http://127.0.0.1:8644/health](http://127.0.0.1:8644/health)
 
-# 直接进入 CLI
-python main.py --cli
+## Documentation
 
-# 启动 REST API 网关
+- [Chinese README](README.zh-CN.md)
+- [Documentation Index](docs/README.md)
+- [Hermes Integration](docs/hermes_integration.md)
+- [Architecture](docs/architecture.md)
+- [Chinese Whitepaper](CQA-Godhead项目白皮书.txt)
+- [Chinese Repository Guide](仓库结构说明.txt)
+- [Chinese User Guide](使用说明书.txt)
+
+## Development
+
+Useful commands:
+
+```powershell
+python main.py --stack
+python main.py --web
 python main.py --gateway
-
-# 内核自检
+python main.py --platform-gateway
+python main.py --cli
 python main.py --test
-
-# 系统诊断
-python main.py --status
+.\scripts\check.ps1
 ```
 
-### SDK 一行接入
+## Open Source Repository Notes
 
-```python
-from interfaces.agent_sdk import GodheadSDK
+- Runtime state belongs in `data/` and generated artifacts belong in `output/`.
+- Local secrets belong in `.env` or `.env.local` and must never be committed.
+- Vendored code keeps its own upstream license and notices.
 
-godhead = GodheadSDK()
+See:
 
-# 端到端合成 (路由→博弈→入库)
-result = godhead.synthesize("设计离岸信托架构", budget=5.0)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [SECURITY.md](SECURITY.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-# 执行技能
-npv = godhead.execute_skill("calculate_npv", discount_rate=0.08, cash_flows=[-100000, 30000, 35000, 40000, 45000])
+## License
 
-# 触发进化
-godhead.evolve_skill("calculate_npv")
-```
-
-## 📁 Project Structure
-
-```
-CQA-Godhead/
-├── main.py                 # 主入口 (菜单/CLI/网关/自检)
-├── core/                   # 【内丹】核心引擎
-│   ├── config.py           #   统一配置中心
-│   ├── router.py           #   经济学路由器
-│   ├── synthesizer.py      #   对抗合成引擎
-│   └── evolver.py          #   ⭐ 自进化引擎
-├── memory/                 # 【识海】认知存储
-│   ├── vault.py            #   认知金库 (SFT + KB)
-│   └── vector_store.py     #   向量检索 (RAG)
-├── skills/                 # 【藏经阁】技能层
-│   ├── registry.py         #   技能注册/执行
-│   ├── skill_meta.py       #   SKILL.md 标准
-│   ├── quality_monitor.py  #   质量监控
-│   └── built_in/           #   内置技能库
-├── interfaces/             # 【外域】接口层
-│   ├── cli.py              #   Rich 终端
-│   ├── gateway.py          #   FastAPI 网关
-│   └── agent_sdk.py        #   Agent 接入 SDK
-└── docs/                   # 文档
-```
-
-## 🔗 Lineage & Inspiration
-
-| 项目 | 借鉴的核心能力 |
-|---|---|
-| [Taixu Framework](https://github.com/SultanSah/Taixu-Framework) | 道家修炼哲学、HITL 心魔劫、经济资本化 |
-| [hermes-agent](https://github.com/SultanSah/hermes-agent) | 学习循环、跨会话记忆、技能创建 |
-| [OpenSpace](https://github.com/HKUDS/OpenSpace) | 自进化引擎、版本 DAG、集群智慧 |
-| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | SKILL.md 标准、agent-native 接口 |
-| [claw-code](https://github.com/SultanSah/claw-code) | 自治工作流、event-driven 编排 |
-
-## ⚖️ License
-
-Apache License 2.0 — see [LICENSE](LICENSE).
-
-**"代码即律法, 进化即法道, 数据即资本"** — CQA-Godhead V2.0
+This repository is licensed under the Apache 2.0 license. See [LICENSE](LICENSE).

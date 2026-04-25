@@ -1,12 +1,12 @@
 """
-🌌 CQA-Godhead V2.1 — Telegram Bot 接口
+🌌 CQA-Godhead V4.0 — Telegram Bot 接口
 
 通过 Telegram Bot 与神格引擎交互。
 支持命令: /start, /synth, /skills, /status, /collaborate, /help
 
 依赖: pip install python-telegram-bot
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 
@@ -68,7 +68,7 @@ class GodheadTelegramBot:
     async def cmd_start(self, update: 'Update', context: 'ContextTypes.DEFAULT_TYPE'):
         """欢迎信息"""
         welcome = (
-            "☤ *CQA-Godhead V2.1 — 硅基成神引擎*\n\n"
+            "☤ *CQA-Godhead V4.0 — 融合自治智能体*\n\n"
             "欢迎接入神格协议。我是你的 AI 进化助手。\n\n"
             "🔮 *可用命令:*\n"
             "/synth `<任务>` — 启动对抗合成飞轮\n"

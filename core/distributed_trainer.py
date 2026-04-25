@@ -13,7 +13,7 @@
   - 模态感知：不同任务路由到最擅长该模态的模型
   - 持续进化：训练结果自动反哺技能注册表
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 

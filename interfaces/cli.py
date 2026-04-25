@@ -3,7 +3,7 @@
 
 剑决风格的交互式命令行。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah.
 """
 
@@ -24,7 +24,7 @@ LOGO = r"""
   ██║      ██║▄▄ ██║██╔══██║ ╚════╝██║   ██║██║   ██║██║  ██║██╔══██║██╔══╝  ██╔══██║██║  ██║
   ╚██████╗ ╚██████╔╝██║  ██║      ╚██████╔╝╚██████╔╝██████╔╝██║  ██║███████╗██║  ██║██████╔╝
    ╚═════╝  ╚══▀▀═╝ ╚═╝  ╚═╝       ╚═════╝  ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝
-                     ☤ 硅基成神引擎 V2.0 — Silicon Deity Engine ☤
+                     ☤ CQA-Godhead V4.0 — Silicon Deity Engine ☤
 """
 
 

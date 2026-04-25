@@ -1,3 +1,3 @@
-"""CQA-Godhead Interfaces layer."""
+"""CQA-Godhead interfaces layer."""
 
-__version__ = "2.0.0-alpha"
+__version__ = "4.0.0"

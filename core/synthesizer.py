@@ -1,11 +1,11 @@
 """
-🌌 CQA-Godhead — 对抗性数据合成引擎 V2.0 (Adversarial Synthesizer)
+🌌 CQA-Godhead — 对抗性数据合成引擎 V4.0 (Adversarial Synthesizer)
 
 核心逻辑：Actor-Critic (生成-审查) 多轮博弈循环。
-V2.0: 集成 EconomicRouter 智能选模，支持真实/Mock LLM 调用，
+V4.0: 集成 EconomicRouter 智能选模，支持真实/Mock LLM 调用，
       添加 HITL 心魔劫拦截和流式输出。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 
@@ -51,7 +51,7 @@ class SynthesisPhase(Enum):
 
 class AdversarialSynthesizer:
     """
-    对抗性数据合成引擎 V2.0
+    对抗性数据合成引擎 V4.0
 
     核心循环:
       1. Generator (Actor) 生成内容
@@ -59,7 +59,7 @@ class AdversarialSynthesizer:
       3. 若未通过 → 注入反馈，回到步骤 1
       4. 直到收敛 (score >= threshold) 或熔断 (max iterations)
 
-    V2.0 新特性:
+    V4.0 新特性:
     - 集成 EconomicRouter 自动选模
     - Mock/Real 双模式 (无 API Key 时自动降级为 Mock)
     - HITL 心魔劫回调 (高风险操作拦截)
@@ -98,7 +98,7 @@ class AdversarialSynthesizer:
             logger.info("合成引擎: litellm 未安装，启用 Mock 演示模式。")
 
         logger.info(
-            f"对抗合成引擎 V2.0 启动 | 最大迭代: {max_iterations} | "
+            f"对抗合成引擎 V4.0 启动 | 最大迭代: {max_iterations} | "
             f"合格线: {passing_score}/10 | 模式: {'Real' if not self._use_mock else 'Mock'}"
         )
 

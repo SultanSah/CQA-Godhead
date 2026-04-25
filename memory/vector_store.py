@@ -4,7 +4,7 @@
 预留 ChromaDB / FAISS 向量检索能力，用于 RAG 增强生成。
 Beta 版本将完整实现，当前提供接口定义和 Mock 模式。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah.
 """
 

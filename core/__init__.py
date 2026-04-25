@@ -1,13 +1,13 @@
 """
 🌌 CQA-Godhead Core Engine (神格内丹)
 
-核心引擎模块，包含经济学路由、对抗合成、自进化引擎、
-多智能体编排、分布式训练五大支柱。
+V4.0: 八大支柱 — 经济学路由、对抗合成、自进化引擎、
+多智能体编排、分布式训练、自主意识、工具编排、会话管理。
 
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 
-__version__ = "2.1.0-alpha"
+__version__ = "3.0.0"
 __author__ = "Taixu Chaos Limited / Sultan Sah"
 
 import logging
@@ -39,6 +39,27 @@ try:
 except ImportError:
     DistributedTrainer = None
 
+# V4.0: 自主意识内核
+try:
+    from .consciousness import AutonomousConsciousness, ConsciousnessState
+except ImportError:
+    AutonomousConsciousness = None
+    ConsciousnessState = None
+
+# V4.0: 工具编排引擎
+try:
+    from .tool_orchestrator import ToolOrchestrator, ToolCategory, SafetyLevel
+except ImportError:
+    ToolOrchestrator = None
+    ToolCategory = None
+    SafetyLevel = None
+
+# V4.0: 会话管理器
+try:
+    from .session_manager import SessionManager
+except ImportError:
+    SessionManager = None
+
 __all__ = [
     "settings",
     "EconomicRouter",
@@ -54,6 +75,13 @@ __all__ = [
     "DistributedTrainer",
     "TrainingMode",
     "ModelModality",
+# V4.0
+    "AutonomousConsciousness",
+    "ConsciousnessState",
+    "ToolOrchestrator",
+    "ToolCategory",
+    "SafetyLevel",
+    "SessionManager",
 ]
 
-logging.info("⚡ [Godhead Core] 神格内丹已加载。五大支柱运转正常。")
+logging.info("⚡ [Godhead Core V4.0] 神格内丹已加载。八大支柱运转正常。")

@@ -1,582 +1,339 @@
 ================================================================================
-         ☤ CQA-Godhead V2.1 — 使用说明书 (完整部署指南) ☤
-                  硅基成神引擎 · Silicon Deity Engine
-             Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah
+                         CQA-Godhead V4.0 使用说明书
+                       融合版完整部署与激活操作手册
 ================================================================================
 
-目录
-────
-  第一部分: 准备工作 ....................................... 第 1-3 章
-  第二部分: 独立部署模式 ................................... 第 4-8 章
-  第三部分: SDK 接入模式 ................................... 第 9-10 章
-  第四部分: 进阶配置 ....................................... 第 11-13 章
-  附录 .................................................... 故障排除
+项目目录: <project-root>
+更新时间: 2026-04-25
 
 
-================================================================================
-                        第一部分: 准备工作
+一、适用对象
 ================================================================================
 
-┌──────────────────────────────────────────────────────────────┐
-│ 第 1 章: 安装 Python 环境                                    │
-└──────────────────────────────────────────────────────────────┘
+本说明书适用于以下用户：
 
-本引擎需要 Python 3.10 或以上版本。如果您从未使用过 Python，请一步步
-按照以下说明操作。
-
-【Windows 用户】
-
-  步骤 1: 打开浏览器，访问 https://www.python.org/downloads/
-  步骤 2: 点击页面上最大的黄色 "Download Python 3.x.x" 按钮
-  步骤 3: 双击下载的安装文件
-  步骤 4: ★★★ 关键 ★★★ 勾选底部的 "Add Python to PATH" 复选框
-  步骤 5: 点击 "Install Now"
-  步骤 6: 等待安装完成，点击 "Close"
-
-  验证安装:
-    1. 按键盘 Win+R，输入 cmd，按回车
-    2. 在黑色窗口中输入:
-       python --version
-    3. 应该显示类似 "Python 3.12.x"
-
-【macOS 用户】
-
-  步骤 1: 打开"终端"应用 (在 启动台 → 其他 中)
-  步骤 2: 输入以下命令安装 Homebrew (包管理器):
-       /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  步骤 3: 安装 Python:
-       brew install python
-  步骤 4: 验证:
-       python3 --version
-
-【Linux 用户】
-
-  大多数发行版自带 Python。验证:
-       python3 --version
-  如果没有:
-       sudo apt install python3 python3-pip    # Ubuntu/Debian
-       sudo dnf install python3 python3-pip    # Fedora
+1. 需要本地运行 CQA-Godhead 的个人用户
+2. 需要通过 Web 管理台完成部署激活的管理员
+3. 需要对接 Telegram / Discord / Slack / Webhook 的集成用户
+4. 需要通过 REST API 调用项目能力的开发者
 
 
-┌──────────────────────────────────────────────────────────────┐
-│ 第 2 章: 下载项目                                            │
-└──────────────────────────────────────────────────────────────┘
+二、运行环境要求
+================================================================================
 
-您有两种方式获取项目文件:
+推荐环境：
 
-【方式一: Git 克隆 (推荐)】
+  - Python 3.11 或更高
+  - Windows 10/11、Linux、macOS
+  - 可访问所选模型提供商与消息平台
 
-  步骤 1: 打开命令行 (Windows: cmd 或 PowerShell / macOS: 终端)
-  步骤 2: 选择存放位置，例如桌面:
-       cd Desktop
-  步骤 3: 克隆仓库:
-       git clone https://github.com/SultanSah/CQA-Godhead.git
-  步骤 4: 进入项目目录:
-       cd CQA-Godhead
+建议准备：
 
-  如果没有 Git:
-    Windows: 下载 https://git-scm.com/download/win 并安装
-    macOS:   brew install git
-    Linux:   sudo apt install git
-
-【方式二: 直接下载 ZIP】
-
-  步骤 1: 打开 https://github.com/SultanSah/CQA-Godhead
-  步骤 2: 点击绿色的 "Code" 按钮 → "Download ZIP"
-  步骤 3: 解压到任意位置
-  步骤 4: 打开命令行，进入解压后的文件夹
+  - 一个 Python 虚拟环境
+  - 至少一组真实模型提供商 API Key
+  - 如需消息平台上线，对应的 Bot Token 或 App Token
 
 
-┌──────────────────────────────────────────────────────────────┐
-│ 第 3 章: 安装依赖                                            │
-└──────────────────────────────────────────────────────────────┘
+三、安装步骤
+================================================================================
 
-确保您已在命令行中进入了 CQA-Godhead 目录。
+3.1 进入项目目录
 
-【基础安装 (核心功能 + Web Chat)】
+  cd CQA-Godhead
+
+3.2 安装基础依赖
 
   pip install -r requirements.txt
 
-  ★ Windows 如果提示 "pip 不是内部命令":
-    python -m pip install -r requirements.txt
+3.3 安装通信扩展依赖
 
-【完整安装 (含 Telegram + Discord Bot)】
+如果你需要 Telegram / Discord / Slack：
 
   pip install -r requirements.txt -r requirements-comm.txt
 
+3.4 准备环境变量模板
 
-┌──────────────────────────────────────────────────────────────┐
-│ 第 3.5 章: 配置环境变量 (获取 AI 能力的关键步骤)             │
-└──────────────────────────────────────────────────────────────┘
+首次部署可参考：
 
-CQA-Godhead 需要至少一个 AI 模型的 API Key 才能使用真实 AI 能力。
-如果不配置，引擎将运行在 "Mock 演示模式" (内置模拟数据)。
+  .env.example
 
-步骤 1: 在 CQA-Godhead 目录中找到 .env.example 文件
-步骤 2: 复制它并重命名为 .env
-
-  Windows:  copy .env.example .env
-  macOS:    cp .env.example .env
-
-步骤 3: 用文本编辑器 (记事本 / VS Code / Sublime) 打开 .env 文件
-步骤 4: 填入您的 API Key:
-
-  ┌─────────────────────────────────────────────────────┐
-  │ # 至少填一个即可                                     │
-  │ OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  │
-  │ ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxxxxxx     │
-  │ GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   │
-  │ DEEPSEEK_API_KEY=sk-xxxxxxxxxxxxxxxx                │
-  │                                                     │
-  │ # 如需 Telegram Bot (第 7 章)                        │
-  │ TELEGRAM_BOT_TOKEN=123456:ABC-DEF1234ghIkl-zyx57W2v │
-  │                                                     │
-  │ # 如需 Discord Bot (第 8 章)                         │
-  │ DISCORD_BOT_TOKEN=MTIyxxxxxxxxxxxxxxx               │
-  └─────────────────────────────────────────────────────┘
-
-步骤 5: 保存文件
-
-★ 如何获取 API Key:
-  OpenAI:    https://platform.openai.com/api-keys
-  Anthropic: https://console.anthropic.com/
-  Groq:      https://console.groq.com/keys (免费)
-  DeepSeek:  https://platform.deepseek.com/ (低价)
-
-★ 推荐新手首选: Groq (免费) 或 DeepSeek (极低价格)
+说明：
+  当前项目已经支持在 Web 管理台里完成最后激活，所以不一定要手动编辑 `.env`。
 
 
-================================================================================
-                      第二部分: 独立部署模式
+四、启动方式
 ================================================================================
 
-在此模式下，CQA-Godhead 作为独立应用运行，您通过命令行、网页或
-通信软件 (Telegram/Discord) 与它交互。
+4.1 启动完整栈
 
-┌──────────────────────────────────────────────────────────────┐
-│ 第 4 章: 快速启动 (交互菜单)                                 │
-└──────────────────────────────────────────────────────────────┘
+推荐方式：
 
-步骤 1: 打开命令行，进入项目目录
-步骤 2: 运行:
+  python main.py --stack
 
-  python main.py
+该命令会启动：
 
-步骤 3: 您会看到引擎启动画面和一个 8 选项菜单:
+  - REST Gateway
+  - Web Management Console
+  - Embedded Hermes Platform Gateway
 
-  [1] ⚔️  剑决 CLI 模式        ← 命令行对话
-  [2] 🌐  启动网关 (REST API)  ← 程序员接口
-  [3] 🔧  内核自检             ← 系统自测
-  [4] 📊  系统诊断             ← 查看状态
-  [5] 🤖  Telegram Bot         ← Telegram 聊天
-  [6] 💬  Discord Bot          ← Discord 聊天
-  [7] 🖥️   Web Chat 界面       ← 浏览器聊天 ← ★推荐新手★
-  [8] 🚪  退出
+4.2 单独启动
 
-★ 新手推荐: 输入 7 启动 Web Chat，然后在浏览器中使用。
+只开 Web 管理台：
+  python main.py --web
 
-步骤 4: 输入对应数字并按回车
-
-
-┌──────────────────────────────────────────────────────────────┐
-│ 第 5 章: Web Chat 界面 (最推荐的独立运行方式)                │
-└──────────────────────────────────────────────────────────────┘
-
-这是最直观的使用方式，无需安装任何额外软件。
-
-【启动方法】
-
-  方法一: 从菜单启动 — 运行 python main.py，选择 [7]
-  方法二: 直接启动 — python main.py --web
-
-【使用步骤】
-
-  步骤 1: 启动后，命令行会显示:
-    🌐 启动 CQA-Godhead Web Chat → http://0.0.0.0:8080
-  步骤 2: 打开浏览器 (Chrome/Edge/Firefox 均可)
-  步骤 3: 在地址栏输入: http://localhost:8080
-  步骤 4: 您会看到一个深色主题的聊天界面
-  步骤 5: 在底部输入框输入任务，点击"发送"或按回车
-
-【可用命令】
-
-  直接输入文字        → 自动执行对抗合成
-  /skills             → 查看所有已注册技能
-  /status             → 查看系统状态
-  /collaborate <任务> → 多 AI 协作完成任务
-
-  界面还有快捷按钮，直接点击即可使用。
-
-【停止服务】
-
-  在命令行窗口按 Ctrl+C
-
-
-┌──────────────────────────────────────────────────────────────┐
-│ 第 6 章: CLI 命令行模式                                      │
-└──────────────────────────────────────────────────────────────┘
-
-适合喜欢终端操作的用户。
-
-【启动方法】
-
-  python main.py --cli
-
-【使用】
-
-  启动后您会看到 "剑决>" 提示符。直接输入任务:
-
-  剑决> 设计离岸信托架构
-
-  引擎会启动 Generator↔Critic 对抗博弈，实时显示迭代过程。
-
-【退出】
-
-  输入 exit 或按 Ctrl+C
-
-
-┌──────────────────────────────────────────────────────────────┐
-│ 第 7 章: Telegram Bot (手机/桌面端交互)                      │
-└──────────────────────────────────────────────────────────────┘
-
-通过 Telegram 即时通讯与引擎交互。需要一个 Telegram 账号。
-
-【前提: 安装通信依赖】
-
-  pip install -r requirements-comm.txt
-
-【第一步: 创建 Telegram Bot】
-
-  1. 打开 Telegram 应用 (手机或桌面版)
-  2. 搜索 @BotFather (这是 Telegram 官方的 Bot 管理工具)
-  3. 向 BotFather 发送: /newbot
-  4. BotFather 会问你 Bot 的名称，输入: CQA Godhead Engine
-  5. BotFather 会问你 Bot 的用户名 (必须以 bot 结尾)，输入:
-     cqa_godhead_bot (或任意可用名称)
-  6. BotFather 会返回一个 Token，格式类似:
-     123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ
-  7. 复制这个 Token
-
-【第二步: 配置 Token】
-
-  打开 .env 文件，填入:
-  TELEGRAM_BOT_TOKEN=你复制的Token
-
-【第三步: 启动 Bot】
-
-  python main.py --telegram
-
-  命令行会显示:
-  🤖 启动 CQA-Godhead Telegram Bot...
-     请在 Telegram 中搜索你的 Bot 并发送 /start
-
-【第四步: 使用】
-
-  1. 打开 Telegram，搜索您刚创建的 Bot 名称
-  2. 点击 "开始" 或发送 /start
-  3. 可用命令:
-     /synth <任务>       — 对抗合成
-     /skills             — 技能列表
-     /status             — 系统状态
-     /collaborate <任务> — 多Agent协作
-     /help               — 帮助菜单
-     直接发文字           — 自动合成
-
-  示例: /synth 分析2026年全球经济走势
-
-
-┌──────────────────────────────────────────────────────────────┐
-│ 第 8 章: Discord Bot (社群/团队协作)                          │
-└──────────────────────────────────────────────────────────────┘
-
-适合在 Discord 服务器中为团队提供 AI 服务。
-
-【前提: 安装通信依赖】
-
-  pip install -r requirements-comm.txt
-
-【第一步: 创建 Discord Bot】
-
-  1. 打开 https://discord.com/developers/applications
-  2. 登录你的 Discord 账号
-  3. 点击右上角 "New Application"
-  4. 输入名称: CQA-Godhead，点击 "Create"
-  5. 在左侧菜单点击 "Bot"
-  6. 点击 "Add Bot" → "Yes, do it!"
-  7. 在 Bot 页面找到 "TOKEN"，点击 "Copy" 复制 Token
-  8. ★ 下方开启 "MESSAGE CONTENT INTENT" 开关 ★
-
-【第二步: 邀请 Bot 到你的服务器】
-
-  1. 在左侧菜单点击 "OAuth2" → "URL Generator"
-  2. 勾选 Scopes: bot
-  3. 勾选 Bot Permissions: Send Messages, Read Message History
-  4. 复制底部生成的 URL
-  5. 在浏览器中打开这个 URL
-  6. 选择你的服务器，点击 "授权"
-
-【第三步: 配置并启动】
-
-  在 .env 中填入:
-  DISCORD_BOT_TOKEN=你的Token
-
-  启动:
-  python main.py --discord
-
-【第四步: 使用】
-
-  在 Discord 频道中:
-  !synth <任务>       — 对抗合成
-  !skills             — 技能列表
-  !status             — 系统状态
-  !collaborate <任务> — 多Agent协作
-  !help               — 帮助菜单
-
-
-================================================================================
-                       第三部分: SDK 接入模式
-================================================================================
-
-此模式允许您将 CQA-Godhead 作为"神格引擎"集成到任何现有的
-智能体项目中 (如 OpenClaw、Hermes-Agent 等)。
-
-┌──────────────────────────────────────────────────────────────┐
-│ 第 9 章: Python SDK 集成                                     │
-└──────────────────────────────────────────────────────────────┘
-
-将 CQA-Godhead 作为库导入到您的 Python 项目中。
-
-【安装】
-
-  方式一: 将 CQA-Godhead 文件夹放入你的项目目录
-  方式二: 将 CQA-Godhead 路径添加到 Python 路径:
-    import sys
-    sys.path.insert(0, "/path/to/CQA-Godhead")
-
-【基本使用】
-
-  from interfaces.agent_sdk import GodheadSDK
-
-  # 初始化引擎
-  godhead = GodheadSDK()
-
-  # 1. 对抗合成 — 自动生成高质量内容
-  result = godhead.synthesize("设计离岸信托架构")
-  print(result["content"])
-
-  # 2. 多Agent协作 — 聘用多个AI角色完成复杂任务
-  team_result = godhead.collaborate(
-      task="分析全球经济趋势",
-      roles=["architect", "critic", "analyst"]
-  )
-
-  # 3. 分布式训练 — 利用多模型训练
-  training = godhead.train_distributed(
-      tasks=["任务1", "任务2"],
-      mode="data_parallel"
-  )
-
-  # 4. 技能注册 — 注册自定义函数
-  def my_tool(data: str) -> str:
-      """我的自定义工具"""
-      return f"处理了: {data}"
-
-  godhead.registry.register(my_tool, name="my_tool", domain="custom")
-
-  # 5. 进化 — 让技能自主进化
-  godhead.evolve_skill("my_tool")
-
-  # 6. 获取状态
-  status = godhead.get_status()
-
-
-┌──────────────────────────────────────────────────────────────┐
-│ 第 10 章: REST API 接入                                      │
-└──────────────────────────────────────────────────────────────┘
-
-将引擎作为 HTTP 微服务运行，任何语言/框架都可以调用。
-
-【启动 API 服务】
-
+只开 REST 网关：
   python main.py --gateway
 
-  默认运行在 http://0.0.0.0:8000
+只开平台网关：
+  python main.py --platform-gateway
 
-【API 端点列表】
+只开命令行：
+  python main.py --cli
 
-  GET  /              — 引擎信息
-  GET  /health        — 健康检查
-  GET  /status        — 系统状态
-  POST /synth         — 对抗合成
-  POST /collaborate   — 多Agent协作
-  POST /train         — 分布式训练
-  GET  /skills        — 技能列表
-  POST /skills/execute — 执行技能
-  POST /evolve        — 触发进化
-  GET  /vault         — 金库统计
-  GET  /models        — 模型池
-  GET  /synth-stats   — 合成统计
+只看运行状态：
+  python main.py --status
 
-【示例: 使用 curl 调用合成】
-
-  curl -X POST http://localhost:8000/synth \
-    -H "Content-Type: application/json" \
-    -d '{"task": "设计离岸信托架构", "domain": "legal"}'
-
-【示例: 使用 JavaScript 调用】
-
-  const response = await fetch("http://localhost:8000/synth", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({task: "分析全球GDP趋势"})
-  });
-  const data = await response.json();
-
-【API 文档】
-
-  启动网关后，访问 http://localhost:8000/docs 查看自动生成的
-  Swagger/OpenAPI 交互式文档。
+运行内建自检：
+  python main.py --test
 
 
-================================================================================
-                       第四部分: 进阶配置
+五、默认访问地址
 ================================================================================
 
-┌──────────────────────────────────────────────────────────────┐
-│ 第 11 章: .env 完整配置参考                                  │
-└──────────────────────────────────────────────────────────────┘
+完整栈启动后，默认地址如下：
 
-  ┌─────────────────────────────────────────────────────────────┐
-  │ # ======= API Keys (至少配一个) =======                     │
-  │ OPENAI_API_KEY=                                             │
-  │ ANTHROPIC_API_KEY=                                          │
-  │ GROQ_API_KEY=                                               │
-  │ TOGETHER_API_KEY=                                           │
-  │ DEEPSEEK_API_KEY=                                           │
-  │ MOONSHOT_API_KEY=                                           │
-  │                                                             │
-  │ # ======= 模型配置 =======                                  │
-  │ GODHEAD_CRITIC_MODEL=gpt-4o                                 │
-  │ GODHEAD_GENERATOR_MODEL=deepseek-chat                       │
-  │ OPENAI_BASE_URL=                                            │
-  │                                                             │
-  │ # ======= 引擎参数 =======                                  │
-  │ GODHEAD_MAX_BUDGET_USD=10.0   # 总预算上限                  │
-  │ GODHEAD_MAX_ITERATIONS=3      # 最大对抗迭代次数            │
-  │ GODHEAD_PASSING_SCORE=8.5     # 合格线 (0-10)               │
-  │ GODHEAD_EVOLUTION_ENABLED=true                              │
-  │ GODHEAD_MAX_EVOLUTION_DEPTH=10                              │
-  │                                                             │
-  │ # ======= 多智能体 =======                                  │
-  │ GODHEAD_MAX_AGENTS=8          # 最大并发Agent数              │
-  │ GODHEAD_DEFAULT_CONSENSUS=best_score                        │
-  │ GODHEAD_TRAINER_BUDGET=5.0    # 训练预算                    │
-  │ GODHEAD_TRAINING_MODE=data_parallel                         │
-  │                                                             │
-  │ # ======= 服务端口 =======                                  │
-  │ GODHEAD_GATEWAY_HOST=0.0.0.0                                │
-  │ GODHEAD_GATEWAY_PORT=8000                                   │
-  │ GODHEAD_WEB_PORT=8080                                       │
-  │                                                             │
-  │ # ======= 通信工具 =======                                  │
-  │ TELEGRAM_BOT_TOKEN=                                         │
-  │ DISCORD_BOT_TOKEN=                                          │
-  │                                                             │
-  │ # ======= 日志级别 =======                                  │
-  │ GODHEAD_LOG_LEVEL=INFO                                      │
-  └─────────────────────────────────────────────────────────────┘
+  Web 管理台:
+    http://127.0.0.1:8080/
+
+  Web 健康检查:
+    http://127.0.0.1:8080/api/health
+
+  REST Gateway:
+    http://127.0.0.1:8000/
+
+  REST 健康检查:
+    http://127.0.0.1:8000/health
+
+  Platform Gateway 健康检查:
+    http://127.0.0.1:8644/health
+
+  本地 Webhook:
+    http://127.0.0.1:8644/webhooks/cqa
 
 
-┌──────────────────────────────────────────────────────────────┐
-│ 第 12 章: 所有启动命令速查表                                  │
-└──────────────────────────────────────────────────────────────┘
-
-  python main.py             → 交互菜单 (8 选项)
-  python main.py --web       → Web Chat 界面 (浏览器)
-  python main.py --cli       → 命令行对话模式
-  python main.py --gateway   → REST API 服务
-  python main.py --telegram  → Telegram Bot
-  python main.py --discord   → Discord Bot
-  python main.py --test      → 内核自检 (10项测试)
-  python main.py --status    → 系统诊断
-  python main.py --synth "任务"  → 直接执行一次合成
-
-
-┌──────────────────────────────────────────────────────────────┐
-│ 第 13 章: 常见问题与故障排除                                  │
-└──────────────────────────────────────────────────────────────┘
-
-  Q: 运行后显示 "Mock 模式"？
-  A: 没有配置 API Key。请参考第 3.5 章配置 .env 文件。
-     Mock 模式下引擎仍可运行，但使用内置模拟数据。
-
-  Q: pip install 报错 "权限不足"？
-  A: 在命令前加 sudo (macOS/Linux)，或以管理员身份运行 cmd (Windows)。
-
-  Q: "python 不是内部命令"？
-  A: Python 未加入 PATH。重新安装 Python，勾选 "Add to PATH"。
-
-  Q: Web Chat 页面打不开？
-  A: 确认端口 8080 没被占用。可在 .env 中改:
-     GODHEAD_WEB_PORT=9090
-
-  Q: Telegram Bot 没反应？
-  A: 1. 检查 Token 是否正确
-     2. 确认命令行窗口没有报错
-     3. 确保已安装 requirements-comm.txt
-
-  Q: 如何在服务器上保持运行？
-  A: 使用 nohup (Linux):
-     nohup python main.py --web &
-
-     或使用 screen:
-     screen -S godhead
-     python main.py --web
-     按 Ctrl+A 再按 D 挂起
-
-  Q: 自检失败怎么办？
-  A: 运行 python main.py --test 查看具体哪项失败。
-     确保已运行 pip install -r requirements.txt。
-
-
-================================================================================
-                             附录
+六、通过 Web 管理台完成最终激活
 ================================================================================
 
-【项目结构概览】
+6.1 打开管理台
 
-  CQA-Godhead/
-  ├── main.py              ← 总入口 (start here)
-  ├── .env                 ← 您的配置文件 (需自己创建)
-  ├── requirements.txt     ← 核心依赖
-  ├── requirements-comm.txt ← 通信工具依赖
-  │
-  ├── core/                ← 引擎内核
-  │   ├── config.py        ← 配置中心
-  │   ├── router.py        ← 经济学路由器
-  │   ├── synthesizer.py   ← 对抗合成引擎
-  │   ├── evolver.py       ← 自进化引擎
-  │   ├── multi_agent.py   ← 多Agent编排器
-  │   └── distributed_trainer.py ← 分布式训练器
-  │
-  ├── interfaces/          ← 交互接口
-  │   ├── agent_sdk.py     ← Python SDK (接入其他Agent)
-  │   ├── gateway.py       ← REST API (HTTP接口)
-  │   ├── web_chat.py      ← Web Chat (浏览器)
-  │   ├── telegram_bot.py  ← Telegram Bot
-  │   ├── discord_bot.py   ← Discord Bot
-  │   └── cli.py           ← 命令行 CLI
-  │
-  ├── memory/              ← 记忆系统
-  │   └── vault.py         ← 认知沉淀金库
-  │
-  └── skills/              ← 技能系统
-      ├── registry.py      ← 技能注册表
-      └── builtins/        ← 内置技能
+在浏览器中访问：
+  http://127.0.0.1:8080/
 
+6.2 进入平台页
+
+平台页会显示：
+
+  - 当前运行时状态
+  - Hermes 运行时信息
+  - 各通信平台状态
+  - Webhook 状态
+  - 部署激活面板
+
+6.3 在部署激活面板填写真实凭据
+
+支持填写的模型提供商凭据：
+
+  - OPENAI_API_KEY
+  - ANTHROPIC_API_KEY
+  - GROQ_API_KEY
+  - TOGETHER_API_KEY
+  - DEEPSEEK_API_KEY
+  - MOONSHOT_API_KEY
+
+支持填写的平台凭据：
+
+  - Telegram
+  - Discord
+  - Slack
+
+6.4 点击保存并激活
+
+激活后系统会：
+
+  - 写入 `.env`
+  - 写入 `data/hermes_home/.env`
+  - 刷新当前 Web 进程的配置与 SDK
+  - 在条件允许时自动拉起本地平台网关
+
+说明：
+  如果你另外单独运行了外部 REST 进程或外部平台网关进程，
+  它们需要重启后才能加载新凭据。
+
+
+七、消息平台上线说明
+================================================================================
+
+7.1 Telegram
+
+前提：
+  - 提供 `TELEGRAM_BOT_TOKEN`
+
+配置后可通过管理台或平台网关上线。
+
+7.2 Discord
+
+前提：
+  - 提供 `DISCORD_BOT_TOKEN`
+
+7.3 Slack
+
+前提：
+  - 提供 `SLACK_BOT_TOKEN`
+  - 提供 `SLACK_APP_TOKEN`
+
+7.4 Webhook
+
+本项目默认会自动生成本地 Webhook 路由，无需第三方密钥即可启用本地链路。
+如果你需要外部系统回调，可以在管理台查看当前 Webhook URL 和密钥掩码。
+
+
+八、常用启动命令速查
+================================================================================
+
+python main.py
+  打开交互菜单
+
+python main.py --stack
+  启动完整栈
+
+python main.py --web
+  启动 Web 管理台
+
+python main.py --gateway
+  启动 REST API
+
+python main.py --platform-gateway
+  启动平台网关
+
+python main.py --cli
+  启动 CLI
+
+python main.py --daemon
+  启动自治意识循环
+
+python main.py --train "学习目标"
+  设置训练目标
+
+python main.py --hermes "任务描述"
+  执行 Agent 任务
+
+python main.py --platforms
+  查看平台状态
+
+python main.py --test
+  运行自检
+
+
+九、REST API 说明
+================================================================================
+
+当前常用 REST 端点：
+
+  GET  /
+  GET  /health
+  GET  /status
+  POST /synth
+  POST /collaborate
+  POST /train
+  GET  /skills
+  POST /skills/execute
+  GET  /models
+  GET  /vault
+  GET  /platforms
+  POST /platforms/start
+  POST /platforms/stop
+
+
+十、Docker 启动
+================================================================================
+
+如果你使用容器部署：
+
+  docker compose up --build -d
+
+容器编排默认会启动完整栈，并映射：
+
+  - 8000
+  - 8080
+  - 8644
+
+
+十一、测试与上线前检查
+================================================================================
+
+建议上线前执行：
+
+1. 编译检查
+   python -m compileall .
+
+2. 单元测试
+   python -m unittest discover -s tests -v
+
+3. 服务健康检查
+   - 访问 `http://127.0.0.1:8000/health`
+   - 访问 `http://127.0.0.1:8080/api/health`
+   - 访问 `http://127.0.0.1:8644/health`
+
+4. 管理台激活测试
+   - 打开平台页
+   - 确认部署激活面板可用
+   - 使用真实密钥完成最后激活
+
+
+十二、故障排查
+================================================================================
+
+问题: Web 管理台打不开
+处理:
+  - 检查 8080 端口是否被占用
+  - 查看 `output/runtime_logs/web.err.log`
+
+问题: REST Gateway 不可用
+处理:
+  - 检查 8000 端口
+  - 查看 `output/runtime_logs/rest.err.log`
+
+问题: 平台网关不可用
+处理:
+  - 检查 8644 端口
+  - 查看 `output/runtime_logs/platform.err.log`
+
+问题: 页面显示仍为 Mock 模式
+处理:
+  - 说明真实模型密钥尚未激活
+  - 在管理台部署激活面板填写真实 Provider Key
+
+问题: Telegram / Discord / Slack 显示 not_configured
+处理:
+  - 说明对应平台 token 尚未录入
+  - 在管理台平台页录入真实平台凭据
+
+问题: 激活后外部单独启动的服务未更新
+处理:
+  - 重启单独运行的 REST 进程或平台网关进程
+
+
+十三、上线结论
+================================================================================
+
+按当前项目状态：
+
+  - 代码与文件已经完成融合升级
+  - 管理台、REST、平台网关已具备运行条件
+  - 最终上线动作由用户在管理台录入真实密钥完成
+
+因此，当前项目已经达到“可交付、可部署、可激活”的状态。
 
 ================================================================================
-  硅基成神引擎 · 代码即律法 · 进化即法道 · 数据即资本
-  Developed by Taixu Chaos Limited / Sultan Sah
-  Repository: https://github.com/SultanSah/CQA-Godhead
+                                END OF FILE
 ================================================================================

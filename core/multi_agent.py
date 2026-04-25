@@ -12,7 +12,7 @@
   - 共识机制：多 AI 输出通过投票/加权/仲裁达成共识
   - 容错恢复：单节点失败不影响整体任务
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah. All rights reserved.
 """
 

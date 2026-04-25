@@ -3,7 +3,7 @@
 
 提供 HTTP API 接口供外部系统/智能体对接。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah.
 """
 
@@ -60,9 +60,9 @@ if FASTAPI_AVAILABLE:
     # ── FastAPI 应用 ──────────────────────────────────
 
     app = FastAPI(
-        title="CQA-Godhead V2.1 — 神格协议网关",
-        description="Silicon Deity Engine REST API。提供合成/多智能体协作/分布式训练/技能管理全功能 HTTP 接口。",
-        version="2.1.0-alpha",
+        title="CQA-Godhead V4.0 - Godhead Gateway",
+        description="Merged CQA-Godhead REST API for synthesis, orchestration, runtime status, and platform control.",
+        version="4.0.0",
     )
 
     app.add_middleware(
@@ -82,21 +82,30 @@ if FASTAPI_AVAILABLE:
             _sdk = GodheadSDK()
         return _sdk
 
+    @app.on_event("shutdown")
+    async def shutdown_event():
+        global _sdk
+        if _sdk is not None:
+            try:
+                await _sdk.aclose()
+            except Exception:
+                pass
+
     # ── 端点 ──────────────────────────────────────────
 
     @app.get("/")
     async def root():
         return {
             "engine": "CQA-Godhead",
-            "version": "2.1.0-alpha",
-            "motto": "硅基成神 — Silicon Deity",
+            "version": "4.0.0",
+            "motto": "Governed autonomy, local-first runtime",
             "endpoints": ["/health", "/status", "/synth", "/skills",
-                          "/collaborate", "/train", "/models", "/vault"],
+                          "/collaborate", "/train", "/models", "/vault", "/platforms"],
         }
 
     @app.get("/health")
     async def health():
-        return {"status": "alive", "engine": "CQA-Godhead V2.0"}
+        return {"status": "alive", "engine": "CQA-Godhead V4.0"}
 
     @app.get("/status")
     async def status():
@@ -174,6 +183,30 @@ if FASTAPI_AVAILABLE:
         """合成引擎统计"""
         sdk = _get_sdk()
         return sdk.synthesizer.get_stats()
+
+    @app.get("/platforms")
+    async def platform_stats():
+        """Embedded Hermes gateway platform diagnostics."""
+        sdk = _get_sdk()
+        return sdk.gateway_bridge.get_stats()
+
+    @app.post("/platforms/start")
+    async def start_platform_gateway():
+        """Start the embedded Hermes platform gateway."""
+        sdk = _get_sdk()
+        started = await sdk.gateway_bridge.start_gateway()
+        stats = sdk.gateway_bridge.get_stats()
+        stats["started"] = started
+        return stats
+
+    @app.post("/platforms/stop")
+    async def stop_platform_gateway():
+        """Stop the embedded Hermes platform gateway."""
+        sdk = _get_sdk()
+        await sdk.gateway_bridge.stop_gateway()
+        stats = sdk.gateway_bridge.get_stats()
+        stats["stopped"] = True
+        return stats
 
 
 def start_gateway(host: str = "0.0.0.0", port: int = 8000):

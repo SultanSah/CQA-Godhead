@@ -1,103 +1,239 @@
 ================================================================================
-             CQA-Godhead V2.1 — 仓库结构说明
-             Repository Structure Guide
+                          CQA-Godhead V4.0 仓库结构说明
 ================================================================================
 
-  版本:   2.1.0-alpha
-  仓库:   https://github.com/SultanSah/CQA-Godhead
-  更新:   2026-04-12
+项目根目录: <project-root>
+更新时间: 2026-04-25
 
+
+一、当前目录说明
 ================================================================================
-  完整目录树
+
+当前目录是融合后的 CQA-Godhead 工作副本，已经内嵌 `hermes-agent`。
+本目录中未包含 `.git` 元数据，因此它当前表现为部署工作目录，而不是带完整
+Git 历史的工作树。代码与文件已经完整落地，但如果后续需要继续做版本管理，
+应在外层重新关联或初始化 Git。
+
+
+二、顶层目录结构
 ================================================================================
 
 CQA-Godhead/
-│
-├── main.py                      主入口 (菜单/CLI/网关/自检/合成)
-├── run.py                       快捷启动脚本
-│
-├── core/                        【内丹】核心引擎层
-│   ├── __init__.py              模块导出 + 版本
-│   ├── config.py                统一配置中心 (.env)
-│   ├── router.py                经济学路由器 (ROI 选模)
-│   ├── synthesizer.py           对抗合成引擎 (Actor-Critic)
-│   ├── evolver.py               自进化引擎 (FIX/DERIVED/CAPTURED)
-│   ├── multi_agent.py           多智能体编排 (聘用/协作)
-│   └── distributed_trainer.py   分布式训练 (蒸馏/并行)
-│
-├── memory/                      【识海】认知存储层
-│   ├── __init__.py
-│   ├── vault.py                 认知金库 (SFT + KB 双轨)
-│   └── vector_store.py          向量检索 (ChromaDB/Mock)
-│
-├── skills/                      【藏经阁】技能管理层
-│   ├── __init__.py
-│   ├── registry.py              技能注册/发现/执行
-│   ├── skill_meta.py            SKILL.md 元数据标准
-│   ├── quality_monitor.py       质量监控 + 级联告警
-│   └── built_in/                内置技能库
-│       ├── __init__.py          批量注册
-│       ├── finance.py           NPV / IRR 金融计算
-│       ├── web_search.py        Wikipedia + URL 抓取
-│       └── code_sandbox.py      安全代码沙盒
-│
-├── interfaces/                  【外域】接口层
-│   ├── __init__.py
-│   ├── cli.py                   交互式 CLI
-│   ├── gateway.py               FastAPI REST 网关
-│   └── agent_sdk.py             GodheadSDK 通用接入
-│
-├── docs/                        文档
-│   ├── architecture.md          系统架构概览
-│   ├── skill_protocol.md        技能协议标准
-│   └── agent_integration.md     智能体接入指南
-│
-├── output/                      运行时输出
-│   ├── sft_datasets/            SFT 数据集 (.jsonl)
-│   ├── knowledge_base/          知识库 (.md)
-│   └── skill_versions/          进化版本日志
-│
-├── requirements.txt             Python 依赖
-├── .env.example                 环境变量模板
-├── .gitignore                   Git 忽略规则
-├── .gitattributes               换行符配置
-├── LICENSE                      Apache 2.0
-├── README.md                    项目首页
-├── Dockerfile                   Docker 镜像
-├── docker-compose.yml           Docker 编排
-├── 使用说明书.txt               用户手册
-├── 仓库结构说明.txt             本文件
-└── CQA-Godhead项目白皮书.txt    技术白皮书
+|
+|-- core/                     核心运行时与自治控制
+|-- data/                     本地运行状态与 Hermes Home
+|-- docs/                     技术文档
+|-- hermes_bridge/            CQA 与 Hermes 的桥接层
+|-- interfaces/               Web / CLI / Bot / SDK / Gateway 接口
+|-- memory/                   知识落库与向量检索
+|-- output/                   输出产物、运行日志、训练数据
+|-- skills/                   技能注册、技能市场、演化技能
+|-- tests/                    运行时与接口测试
+|-- vendor/                   第三方内嵌代码
+|
+|-- .env.example              环境变量模板
+|-- .env                      本地实际配置文件
+|-- main.py                   主入口
+|-- run.py                    快捷启动入口
+|-- requirements.txt          基础依赖
+|-- requirements-comm.txt     通信依赖
+|-- Dockerfile                容器镜像入口
+|-- docker-compose.yml        容器编排
+|-- README.md                 仓库首页说明
+|-- CQA-Godhead项目白皮书.txt  项目白皮书
+|-- 仓库结构说明.txt          本文件
+|-- 使用说明书.txt            使用手册
 
-================================================================================
-  各层职责
+
+三、关键目录详解
 ================================================================================
 
-  core/ (7文件) — 五大支柱引擎
-    config           统一配置，.env 加载，GodheadSettings 单例
-    router           6模型算力池，ROI选模，预算熔断
-    synthesizer      Generator-Critic 博弈，Mock/Real 双模式
-    evolver          三模态进化，版本 DAG，安全守卫
-    multi_agent      8角色，角色-模型匹配矩阵，4共识策略
-    distributed_trainer  5训练模式，7模态感知，知识蒸馏
+3.1 core/
 
-  memory/ (3文件) — 认知存储
-    vault            SFT JSONL + Markdown 双轨，SHA-256 去重
-    vector_store     ChromaDB 集成 + Mock 降级
+负责当前融合项目的核心运行逻辑：
 
-  skills/ (7文件) — 技能管理
-    registry         动态注册，OpenAI schema 导出
-    skill_meta       SKILL.md 标准，跨Agent兼容
-    quality_monitor  工具指标，降级检测，级联触发
-    built_in/        NPV/IRR/搜索/抓取/沙盒
+  - `config.py`
+    统一读取和刷新配置。
 
-  interfaces/ (4文件) — 外部接口
-    cli              斜杠命令交互
-    gateway          8个REST端点 + Swagger
-    agent_sdk        全功能SDK (synthesize/collaborate/train等)
+  - `router.py`
+    模型经济路由。
 
-  文件总计: 40 个
+  - `synthesizer.py`
+    对抗合成。
+
+  - `consciousness.py`
+    自治学习与目标驱动。
+
+  - `distributed_trainer.py`
+    训练与样本沉淀。
+
+  - `multi_agent.py`
+    多智能体协作。
+
+  - `tool_orchestrator.py`
+    工具统一编排。
+
+  - `session_manager.py`
+    会话与历史管理。
+
+  - `runtime_bootstrap.py`
+    Hermes 本地运行时基线、Webhook 配置生成。
+
+  - `deployment_activation.py`
+    Web 管理台最后激活流程。
+
+3.2 hermes_bridge/
+
+负责把内嵌 Hermes 接到 CQA 当前项目中：
+
+  - `__init__.py`
+    Hermes 解析与运行时状态。
+
+  - `agent_runner.py`
+    Agent 任务执行桥。
+
+  - `tool_bridge.py`
+    Hermes 工具桥。
+
+  - `gateway_bridge.py`
+    平台网关桥。
+
+  - `session_bridge.py`
+    会话桥。
+
+3.3 interfaces/
+
+面向人类用户与外部系统的入口：
+
+  - `web_chat.py`
+    Web 管理台、健康检查、平台页、部署激活。
+
+  - `gateway.py`
+    REST API 服务。
+
+  - `platform_gateway.py`
+    嵌入 Hermes 的平台网关服务。
+
+  - `agent_sdk.py`
+    统一 SDK。
+
+  - `cli.py`
+    本地终端交互。
+
+  - `telegram_bot.py`
+    Telegram Bot 接口。
+
+  - `discord_bot.py`
+    Discord Bot 接口。
+
+3.4 vendor/
+
+当前最重要的嵌入依赖为：
+
+  `vendor/hermes-agent`
+
+该目录保留 Hermes 原始能力，并作为当前项目的一部分参与运行、测试与部署。
+
+3.5 data/
+
+属于运行时数据区，不是源码区：
+
+  - `data/state.db`
+    当前会话数据库。
+
+  - `data/hermes_home/`
+    Hermes 的本地 Home、配置、Webhook 路由、运行状态等。
+
+3.6 output/
+
+属于运行输出区：
+
+  - `output/runtime_logs/`
+    运行日志与 PID 信息。
+
+  - `output/knowledge_base/`
+    Markdown 知识落库。
+
+  - `output/sft_datasets/`
+    训练数据输出。
+
+  - `output/skill_versions/`
+    技能演化相关输出。
+
+3.7 docs/
+
+目前主要文档包括：
+
+  - `architecture.md`
+  - `agent_integration.md`
+  - `skill_protocol.md`
+  - `hermes_integration.md`
+
+其中 `hermes_integration.md` 已反映本次融合升级后的运行方式。
+
+
+四、顶层关键文件说明
+================================================================================
+
+`main.py`
+  当前项目的统一启动入口，支持 CLI、REST、Web、平台网关、训练目标、
+  Agent 任务、完整栈启动等模式。
+
+`run.py`
+  对 `main.py` 的轻量快捷转发入口。
+
+`.env.example`
+  新环境部署时的模板文件。
+
+`.env`
+  当前实例的真实本地配置。包含敏感信息时不得直接公开。
+
+`requirements.txt`
+  基础依赖，包含核心 Web、LLM、Hermes 运行依赖。
+
+`requirements-comm.txt`
+  Telegram / Discord / Slack 等通信扩展依赖。
+
+`Dockerfile`
+  单容器运行当前融合栈的镜像定义。
+
+`docker-compose.yml`
+  容器编排入口，默认可跑完整栈。
+
+
+五、运行时文件与源码文件的边界
+================================================================================
+
+以下目录或文件属于运行期产物，不应被误认为源码缺失或原版残留：
+
+  - `data/state.db`
+  - `data/hermes_home/`
+  - `output/runtime_logs/`
+  - `output/knowledge_base/`
+  - `output/sft_datasets/`
+
+以下内容属于可删除的缓存或调试遗留，不应作为正式交付内容保留：
+
+  - `__pycache__/`
+  - `.playwright-mcp/`
+  - 临时测试目录
+  - 无效的调试快照与缓存文件
+
+
+六、当前结构是否可上线
+================================================================================
+
+按当前仓库结构，项目已经具备上线所需的主要条件：
+
+1. 代码、运行态和依赖边界清晰。
+2. Hermes 已在项目内嵌，不依赖外部同级项目。
+3. Web 管理台、REST、平台网关三套入口并存。
+4. 部署激活流程已经内置于管理台。
+5. 顶层文档已经与当前结构对齐。
+
+仍需注意的一点是：
+  真正对外上线时，用户仍需在 Web 管理台录入真实平台与模型密钥。
 
 ================================================================================
-  END OF DOCUMENT
+                                END OF FILE
 ================================================================================

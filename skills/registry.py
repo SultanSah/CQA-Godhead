@@ -4,7 +4,7 @@
 技能生命周期管理：注册、发现、执行、进化、版本追踪。
 借鉴 hermes-agent 的 /skills 系统 + 太虚藏经阁的动态注册。
 
-Repository: https://github.com/SultanSah/CQA-Godhead
+Project: CQA-Godhead
 Copyright (c) 2026 Taixu Chaos Limited / Sultan Sah.
 """
 
